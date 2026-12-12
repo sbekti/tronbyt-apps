@@ -1,0 +1,16 @@
+---
+id: og-clock-open-meteo
+name: OG Clock (Open-Meteo)
+summary: Time and current weather
+desc: OG Clock by g3rmanaviator with current temperature, humidity and conditions from Open-Meteo.com (CC BY 4.0). No API key required.
+author: g3rmanaviator, sbekti
+fileName: og_clock.star
+packageName: ogclock
+recommendedInterval: 1
+category: clocks
+tags:
+  - weather
+  - clock
+  - open-meteo
+published: '2026-12-12T00:00:00Z'
+updated: '2026-12-12T00:00:00Z'

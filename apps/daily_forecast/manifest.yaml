@@ -1,0 +1,16 @@
+---
+id: daily-forecast-open-meteo
+name: Daily Forecast (Open-Meteo)
+summary: Three day forecast
+desc: NWS Daily Forecast by Glen Robertson with data from Open-Meteo.com (CC BY 4.0). Shows weather icon, day of week, low / high temperature, and dominant wind direction. No API key required.
+author: Glen Robertson, sbekti
+fileName: daily_forecast.star
+packageName: daily_forecast
+recommendedInterval: 5
+category: weather
+tags:
+  - weather
+  - local
+  - open-meteo
+published: '2026-12-12T00:00:00Z'
+updated: '2026-12-12T00:00:00Z'
