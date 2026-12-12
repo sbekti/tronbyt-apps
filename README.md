@@ -8,6 +8,7 @@ Configure this repository in Tronbyt Server under Settings -> Content -> Custom 
 
 - `nearby-flights-adsb`: closest aircraft near a configurable center point using adsb.lol.
 - `compactstocks`: stock ticker showing prices & daily changes for 5 symbols using Yahoo Finance (no API key needed).
+- `weather`: clock with current weather, today's high and low and when rain starts (`view=now`), or the next 12 hours (`view=next12h`), using Open-Meteo (no API key needed).
 
 ## Local Development
 
@@ -21,6 +22,11 @@ pixlet serve apps/nearby-flights-adsb/nearby_flights_adsb.star center_lat=40.776
 pixlet check apps/compactstocks/compactstocks.star
 pixlet render apps/compactstocks/compactstocks.star symbol1=META symbol2=AAPL
 pixlet serve apps/compactstocks/compactstocks.star symbol1=META symbol2=AAPL
+
+# Weather
+pixlet check apps/weather/weather.star
+pixlet render apps/weather/weather.star view=now
+pixlet render apps/weather/weather.star view=next12h
 ```
 
 ## Testing Against Local Tronbyt
@@ -128,4 +134,6 @@ pixlet lint apps/nearby-flights-adsb/nearby_flights_adsb.star
 pixlet check apps/nearby-flights-adsb/nearby_flights_adsb.star
 pixlet lint apps/compactstocks/compactstocks.star
 pixlet check apps/compactstocks/compactstocks.star
+pixlet lint apps/weather/weather.star
+pixlet check apps/weather/weather.star
 ```

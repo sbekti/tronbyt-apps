@@ -1,19 +1,16 @@
 ---
-id: nws-weather
-name: NWS Weather
-summary: NWS weather forecast
-desc: Weather forecasts for your location using the free NWS API (no API key required).
-author: sbekti (originally JeffLac, RichardD012, gabe565)
+id: open-meteo-weather
+name: Weather (Open-Meteo)
+summary: Weather now and next hours
+desc: Clock with current weather, today's high and low and when rain starts, or the next 12 hours. Weather data by Open-Meteo.com (CC BY 4.0). No API key required.
+author: sbekti
 fileName: weather.star
 packageName: weather
-recommendedInterval: 5
-supports2x: true
+recommendedInterval: 1
 category: weather
 tags:
   - weather
-  - utility
-  - local
-  - wide 2x support
-  - nws
+  - clock
+  - open-meteo
 published: '2026-05-31T00:00:00Z'
-updated: '2026-05-31T00:00:00Z'
+updated: '2026-12-12T00:00:00Z'
