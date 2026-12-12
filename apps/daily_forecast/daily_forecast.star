@@ -48,6 +48,26 @@ def pick_icon(code):
         return WEATHER_ICONS["thundery"]
     return WEATHER_ICONS["rainy"]  # drizzle, rain and rain showers
 
+def daytime_code(date, hourly):
+    """Summarise a day's daylight hours, as Apple Weather does.
+
+    Open-Meteo's daily weather_code is the most severe code over all 24 hours, so a
+    cloudy night turns a sunny day overcast. Precipitation during daylight wins;
+    otherwise the most common sky condition does, the sunnier one on a tie.
+    """
+    codes = [
+        int(code)
+        for t, code, is_day in zip(hourly["time"], hourly["weather_code"], hourly["is_day"])
+        if t.startswith(date) and is_day == 1
+    ]
+    wet = [code for code in codes if code >= 51]
+    if wet:
+        return max(wet)
+    counts = {}
+    for code in codes:
+        counts[code] = counts.get(code, 0) + 1
+    return sorted(counts.keys(), key = lambda code: (-counts[code], code))[0]
+
 def wind_point(degrees):
     return WIND_POINTS[int(math.round(degrees / 45.0)) % 8]
 
@@ -94,7 +114,8 @@ def fetch_forecasts(location, display_celsius):
         params = {
             "latitude": str(location["lat"]),
             "longitude": str(location["lng"]),
-            "daily": "weather_code,temperature_2m_max,temperature_2m_min,wind_direction_10m_dominant",
+            "daily": "temperature_2m_max,temperature_2m_min,wind_direction_10m_dominant",
+            "hourly": "weather_code,is_day",
             "temperature_unit": "celsius" if display_celsius else "fahrenheit",
             "timezone": timezone,
             "forecast_days": "4",
@@ -104,6 +125,7 @@ def fetch_forecasts(location, display_celsius):
     if res.status_code != 200:
         fail("Open-Meteo request failed with status %d" % res.status_code)
     daily = res.json()["daily"]
+    hourly = res.json()["hourly"]
 
     first = 1 if time.now().in_location(timezone).hour >= EVENING_HOUR else 0
     forecasts = []
@@ -113,7 +135,7 @@ def fetch_forecasts(location, display_celsius):
             "dow": DAY_LABELS[humanize.day_of_week(date)],
             "temp_min": int(math.round(daily["temperature_2m_min"][i])),
             "temp_max": int(math.round(daily["temperature_2m_max"][i])),
-            "icon": pick_icon(int(daily["weather_code"][i])),
+            "icon": pick_icon(daytime_code(daily["time"][i], hourly)),
             "wind_dir": wind_point(daily["wind_direction_10m_dominant"][i]),
         })
     return forecasts
